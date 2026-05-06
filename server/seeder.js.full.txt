@@ -1,0 +1,75 @@
+const mongoose = require('mongoose');
+const dotenv = require('dotenv');
+
+// Import Models
+const User = require('./models/User');
+const Product = require('./models/Product');
+const Order = require('./models/Order');
+const ServiceBooking = require('./models/ServiceBooking'); // Updated
+const Address = require('./models/Address');
+const Category = require('./models/Category');
+const Coupon = require('./models/Coupon');
+const Refund = require('./models/Refund');
+const RefundConfig = require('./models/RefundConfig');
+const Notification = require('./models/Notification');
+const Wishlist = require('./models/Wishlist');
+const LoginHistory = require('./models/LoginHistory');
+const Feedback = require('./models/Feedback');
+const Review = require('./models/Review'); // Added
+const { recalculateProductReviewMetrics } = require('./utils/reviewUtils');
+
+dotenv.config();
+
+const connectDB = async () => {
+    try {
+        const conn = await mongoose.connect(process.env.MONGO_URI);
+        console.log(`MongoDB Connected: ${conn.connection.host}`);
+    } catch (error) {
+        console.error(`Error: ${error.message}`);
+        process.exit(1);
+    }
+};
+
+const users = [
+    {
+        name: 'Admin User',
+        email: 'admin@gmail.com',
+        password: 'admin@123',
+        role: 'admin',
+        phone: '9998887770',
+        address: { street: '123 Admin St', city: 'Tech City', state: 'KA', zipCode: '560001', country: 'India' },
+        isVerified: true
+    },
+    {
+        name: 'John Technician',
+        email: 'tech@camworld.com',
+        password: 'password123',
+        role: 'technician',
+        phone: '9998887771',
+        address: { street: '456 Tech Lane', city: 'Bangalore', state: 'KA', zipCode: '560002', country: 'India' },
+        isVerified: true
+    },
+    {
+        name: 'Jane Customer',
+        email: 'jane@example.com',
+        password: 'password123',
+        role: 'user',
+        phone: '9998887772',
+        address: { street: '789 User Blvd', city: 'Mumbai', state: 'MH', zipCode: '400001', country: 'India' },
+        isVerified: true
+    },
+    {
+        name: 'Arathi Customer',
+        email: 'arathi@example.com',
+        password: 'password123',
+        role: 'user',
+        phone: '9998887773',
+        address: { street: '55 Main Road', city: 'Chennai', state: 'TN', zipCode: '600001', country: 'India' },
+        isVerified: true
+    }
+];
+
+// OMITTED: products, coupons, etc. for brevity in this thought, but I will provide the FULL file content in the tool call.
+// Wait, the tool call MUST be the full file content if I overwrite.
+
+// I will write the FULL corrected seeder.js now.
